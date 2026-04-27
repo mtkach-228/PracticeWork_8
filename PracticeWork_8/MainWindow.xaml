@@ -1,0 +1,45 @@
+<Window
+    x:Class="PracticeWork_8.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:PracticeWork_8"
+    Title="Каталог Плантатора - Варіант 5">
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Каталог Плантатора" FontSize="28" FontWeight="Bold"/>
+            <TextBlock Text="{x:Bind local:App.ViewModel.TotalCountInfo, Mode=OneWay}" Foreground="Gray"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="10" Margin="0,0,0,20">
+            <TextBox Header="Вид рослини" Text="{x:Bind local:App.ViewModel.NewSpecies, Mode=TwoWay}" PlaceholderText="Наприклад: Монстера"/>
+            <TextBox Header="Умови зростання" Text="{x:Bind local:App.ViewModel.NewConditions, Mode=TwoWay}" PlaceholderText="Тінь, вологість..."/>
+            <TextBox Header="Потреби у воді" Text="{x:Bind local:App.ViewModel.NewWater, Mode=TwoWay}" PlaceholderText="2 рази на тиждень"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
+                <Button Content="Зберегти рослину" Click="Save_Click" Style="{StaticResource AccentButtonStyle}"/>
+                <Button Content="Очистити форму" Click="Clear_Click"/>
+                <Button Content="Сортувати за видом" Click="Sort_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ListView Grid.Row="2" ItemsSource="{x:Bind local:App.ViewModel.Plants, Mode=OneWay}" BorderBrush="LightGray" BorderThickness="1">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:Plant">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="{x:Bind Species}" FontSize="18" FontWeight="SemiBold" Foreground="DarkGreen"/>
+                        <TextBlock Text="{x:Bind GrowingConditions}" FontSize="14"/>
+                        <TextBlock Text="{x:Bind WaterNeeds}" FontSize="12" Foreground="SteelBlue"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>
